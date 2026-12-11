@@ -1,0 +1,61 @@
+name: Release Essential Addon
+
+on:
+  push:
+    tags:
+      - "addon-*-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse tag and package addon
+        id: pkg
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ ! "$TAG" =~ ^addon-([a-z][a-z0-9_]{1,31})-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "Invalid tag format: $TAG (expected addon-<id>-v<x.y.z>)" >&2
+            exit 1
+          fi
+          ADDON_ID="${BASH_REMATCH[1]}"
+          VERSION="${BASH_REMATCH[2]}"
+          echo "addon_id=${ADDON_ID}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          python3 scripts/package_addon.py "$ADDON_ID" --expect-version "$VERSION"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ADDON_ID="${{ steps.pkg.outputs.addon_id }}"
+          VERSION="${{ steps.pkg.outputs.version }}"
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" \
+            "dist/${ADDON_ID}-${VERSION}.zip" \
+            "dist/${ADDON_ID}-${VERSION}.zip.sha256" \
+            "dist/addon.json" \
+            --title "${ADDON_ID} v${VERSION}" \
+            --notes-file "dist/release_notes.md"
+
+      - name: Notify Paperdana-Addon-Catalog
+        env:
+          DISPATCH_TOKEN: ${{ secrets.CATALOG_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "CATALOG_DISPATCH_TOKEN not set; skipping repository_dispatch."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            https://api.github.com/repos/the-papercompany/Paperdana-Addon-Catalog/dispatches \
+            -d "{\"event_type\":\"addon-released\",\"client_payload\":{\"repo\":\"the-papercompany/PdAddon-essentials\",\"addon_id\":\"${{ steps.pkg.outputs.addon_id }}\",\"version\":\"${{ steps.pkg.outputs.version }}\"}}"

@@ -1,0 +1,1174 @@
+/* 서지정보 수정 플러스 (MetaEditPlus) 스타일 (ax-metaeditplus-)
+ * 본체 인스펙터 여백과 칼같이 정렬하며, 면/반경/굵기(400·600) 토큰만 사용한다.
+ */
+
+.addon-metaeditplus,
+.ax-metaeditplus-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+}
+
+/* ── 상단 요약 헤더 & 아이콘 액션 ────────────────────────────────────────── */
+.ax-metaeditplus-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.ax-metaeditplus-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.ax-metaeditplus-badge {
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-chip);
+  background-color: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-metaeditplus-badge.empty {
+  background-color: var(--surface-control);
+  color: var(--text-dim);
+}
+
+.ax-metaeditplus-scope {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ax-metaeditplus-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.ax-metaeditplus-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ax-metaeditplus-icon-btn:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--text-bright);
+}
+
+.ax-metaeditplus-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ── 진행 막대 ───────────────────────────────────────────────────────────── */
+.ax-metaeditplus-progress {
+  margin: 0.1rem 0;
+}
+
+.ax-metaeditplus-progress-bar {
+  height: 6px;
+  border-radius: var(--radius-chip);
+  background-color: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.ax-metaeditplus-progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-chip);
+  background-color: var(--primary-color);
+  transition: width 0.25s ease;
+}
+
+.ax-metaeditplus-progress-text {
+  margin-top: 0.3rem;
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 안내 띠 · 적용 결과 ─────────────────────────────────────────────────── */
+.ax-metaeditplus-notice,
+.ax-metaeditplus-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  font-size: var(--font-xs);
+  border-radius: var(--radius-paper-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-inset);
+  color: var(--text-dim);
+}
+
+.ax-metaeditplus-notice.is-caution {
+  color: var(--warning-amber-text);
+}
+
+.ax-metaeditplus-notice > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.ax-metaeditplus-result-text {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.ax-metaeditplus-result .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ax-metaeditplus-result-fail {
+  margin-left: 6px;
+  color: var(--warning-amber-text);
+  font-weight: 600;
+}
+
+/* ── 필터 & 전체 선택 바 ─────────────────────────────────────────────────── */
+.ax-metaeditplus-filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.4rem;
+}
+
+.ax-metaeditplus-filters .settings-select {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--font-xs);
+}
+
+.ax-metaeditplus-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-metaeditplus-select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-metaeditplus-select-all input {
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+/* ── 논문별 문제 카드 목록 ───────────────────────────────────────────────── */
+.ax-metaeditplus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-bottom: 0.5rem;
+}
+
+.ax-metaeditplus-item {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  padding: 0.6rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ax-metaeditplus-item-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ax-metaeditplus-item-title {
+  display: -webkit-box;
+  width: 100%;
+  font-weight: 600;
+  font-size: var(--font-sm);
+  color: var(--text-bright);
+  line-height: 1.38;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color 0.15s ease;
+}
+
+.ax-metaeditplus-item-head:hover .ax-metaeditplus-item-title {
+  color: var(--accent-blue);
+}
+
+.ax-metaeditplus-item-sub {
+  width: 100%;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ax-metaeditplus-author {
+  color: var(--author-color);
+}
+
+.ax-metaeditplus-year {
+  color: var(--year-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 변경 줄 (2단 구조: 메타 줄 + 비교/입력 줄) ──────────────────────────── */
+.ax-metaeditplus-diff-box {
+  background-color: var(--surface-inset);
+  border-radius: var(--radius-control-sm);
+  padding: 0.35rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ax-metaeditplus-change {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.35rem 0.3rem;
+  border-radius: var(--radius-control-sm);
+  transition: background-color 0.15s ease;
+}
+
+.ax-metaeditplus-change + .ax-metaeditplus-change {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ax-metaeditplus-change.is-selected {
+  background-color: var(--accent-blue-soft);
+}
+
+.ax-metaeditplus-change-check {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.ax-metaeditplus-change-box {
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.ax-metaeditplus-change-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.ax-metaeditplus-change-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  min-width: 0;
+}
+
+.ax-metaeditplus-change-field {
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.ax-metaeditplus-change-reason {
+  flex: 1 1 120px;
+  min-width: 0;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ax-metaeditplus-change-diff {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  font-size: var(--font-xs);
+}
+
+.ax-metaeditplus-change-before {
+  color: var(--warning-amber-text);
+  text-decoration: line-through;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.ax-metaeditplus-change-arrow {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.ax-metaeditplus-change-input {
+  flex: 1 1 110px;
+  min-width: 90px;
+  height: 26px;
+  padding: 0 0.45rem;
+  font-family: inherit;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-bright);
+  background-color: var(--surface-control);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control-sm);
+}
+
+.ax-metaeditplus-change-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.ax-metaeditplus-change-input::placeholder {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.ax-metaeditplus-change.is-locked .ax-metaeditplus-change-input {
+  color: var(--text-main);
+  border-style: dashed;
+  border-color: var(--warning-amber-solid);
+}
+
+/* ── 위험도 배지 ─────────────────────────────────────────────────────────── */
+.ax-metaeditplus-risk {
+  flex-shrink: 0;
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-chip);
+  white-space: nowrap;
+}
+
+.ax-metaeditplus-risk.is-safe {
+  background-color: color-mix(in srgb, var(--accent-green) 14%, transparent);
+  color: var(--accent-green);
+}
+
+.ax-metaeditplus-risk.is-check {
+  background-color: color-mix(in srgb, var(--warning-amber) 14%, transparent);
+  color: var(--warning-amber-text);
+}
+
+.ax-metaeditplus-risk.is-risky {
+  background-color: color-mix(in srgb, var(--accent-red) 14%, transparent);
+  color: var(--accent-red);
+}
+
+/* ── 적용 이력 ───────────────────────────────────────────────────────────── */
+.ax-metaeditplus-history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  background-color: var(--surface-raised);
+}
+
+.ax-metaeditplus-history-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ax-metaeditplus-history-time {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-metaeditplus-history-count {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-metaeditplus-history-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ax-metaeditplus-history-fields {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 빈 상태 · 로딩 ──────────────────────────────────────────────────────── */
+.ax-metaeditplus-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0.75rem;
+  text-align: center;
+  color: var(--text-dim);
+  gap: 0.4rem;
+}
+
+.ax-metaeditplus-empty-state .btn {
+  margin-top: 0.4rem;
+}
+
+.ax-metaeditplus-empty-icon {
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.ax-metaeditplus-empty-title {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.ax-metaeditplus-empty-desc {
+  font-size: var(--font-xs);
+  line-height: 1.45;
+}
+
+.ax-metaeditplus-loading {
+  padding: 0.6rem 0;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+/* ── 설정 패널 ───────────────────────────────────────────────────────────── */
+.ax-metaeditplus-slider-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.ax-metaeditplus-range {
+  flex: 1;
+  min-width: 70px;
+  max-width: 130px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.ax-metaeditplus-slider-badge {
+  min-width: 38px;
+  padding: 2px 6px;
+  border-radius: var(--radius-chip);
+  background: var(--surface-control);
+  color: var(--text-main);
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.addon-panel .ax-metaeditplus-switch-cell,
+.ax-metaeditplus-switch-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.ax-metaeditplus-settings .settings-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ax-metaeditplus-settings .settings-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.ax-metaeditplus-settings .settings-row-title > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ax-metaeditplus-settings-sub {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.ax-metaeditplus-rule-off {
+  margin-left: 0.25rem;
+  font-size: var(--font-2xs);
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: var(--radius-chip);
+  background-color: color-mix(in srgb, var(--warning-amber) 14%, transparent);
+  color: var(--warning-amber-text);
+}
+
+.ax-metaeditplus-foot {
+  padding: 0.5rem 0;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+}
+
+/* 키보드 포커스 링 */
+.ax-metaeditplus-icon-btn:focus-visible,
+.ax-metaeditplus-item-head:focus-visible,
+.ax-mep-dock-seg-btn:focus-visible,
+.ax-mep-dock-btn:focus-visible,
+.ax-mep-stat-btn:focus-visible,
+.ax-mep-paper-title-btn:focus-visible,
+.ax-mep-search-clear:focus-visible,
+.ax-mep-fabar .fabar-btn:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   MetaEditPlus 문서형 워크스페이스 탭 (layout: "document")
+   ========================================================================== */
+
+/* 상단 도킹바 슬롯 */
+.ax-mep-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.ax-mep-dock-seg {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control-sm);
+  background: var(--surface-inset);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.ax-mep-dock-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ax-mep-dock-seg-btn:hover:not(.is-active) {
+  background: var(--chip-hover-bg);
+  color: var(--text-bright);
+}
+
+.ax-mep-dock-seg-btn.is-active {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.ax-mep-dock-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ax-mep-dock-btn:hover:not(:disabled) {
+  background: var(--chip-hover-bg);
+  color: var(--text-bright);
+}
+
+.ax-mep-dock-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.ax-mep-dock-btn.is-spinning svg {
+  animation: axMepSpin 1s linear infinite;
+}
+
+@keyframes axMepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 본문 레이아웃 — 종이 위 교정지(에디토리얼 렛저, 박스·대시보드 배제) */
+.ax-mep-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 2.5rem;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+}
+
+/* 1줄 요약 헤더 */
+.ax-mep-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  padding: 0.25rem 0 0.85rem;
+}
+
+.ax-mep-head-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+}
+
+.ax-mep-head-count {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-mep-head-meta {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-mep-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.ax-mep-head-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* 알림·진행 슬롯 (있을 때만 노출) */
+.ax-mep-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.ax-mep-banners:empty {
+  display: none;
+}
+
+/* 단일 통합 헤어라인 필터·선택 바 (위험도 텍스트 탭 + 규칙 + 검색) */
+.ax-mep-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.2rem 0 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-mep-bar-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.85rem;
+  min-width: 0;
+}
+
+.ax-mep-bar-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.ax-mep-risk-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ax-mep-stat-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.6rem 0.45rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.ax-mep-stat-btn:hover {
+  color: var(--text-bright);
+}
+
+.ax-mep-stat-btn.is-active {
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+.ax-mep-stat-btn::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition-fast);
+}
+
+.ax-mep-stat-btn.is-active::after {
+  background: var(--text-bright);
+}
+
+.ax-mep-stat-num {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-mep-stat-btn.is-active .ax-mep-stat-num {
+  color: var(--accent-blue);
+}
+
+.ax-mep-bar-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+}
+
+.ax-mep-bar-right .settings-select {
+  width: auto;
+  min-width: 9.5rem;
+  max-width: 15rem;
+  height: 30px;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 28px;
+  font-size: var(--font-xs);
+  font-weight: 400;
+}
+
+.ax-mep-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 12rem;
+  height: 30px;
+}
+
+.ax-mep-search-ico {
+  position: absolute;
+  left: 0.5rem;
+  display: inline-flex;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.ax-mep-search-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 1.65rem 0 1.75rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: var(--font-xs);
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast);
+}
+
+.ax-mep-search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.ax-mep-search-input:focus {
+  outline: none;
+  border-bottom-color: var(--border-active);
+  color: var(--text-bright);
+}
+
+.ax-mep-search-clear {
+  position: absolute;
+  right: 0.2rem;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.ax-mep-search-clear:hover {
+  background: var(--chip-hover-bg);
+  color: var(--text-bright);
+}
+
+.ax-mep-search-clear[hidden] {
+  display: none;
+}
+
+/* 카드 없는 교정 렛저 (논문별 타이포 섹션 + 얇은 헤어라인) */
+.ax-mep-papers {
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-mep-paper-card {
+  padding: 0.9rem 0 0.55rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-mep-paper-card:last-child {
+  border-bottom: none;
+}
+
+.ax-mep-paper-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.35rem;
+}
+
+.ax-mep-paper-head-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ax-mep-paper-title-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-bright);
+  font-family: var(--font-sans);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-fast);
+}
+
+.ax-mep-paper-title-btn:hover {
+  color: var(--accent-blue);
+}
+
+.ax-mep-paper-meta {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.ax-mep-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-mep-row {
+  display: grid;
+  grid-template-columns: auto 4.75rem minmax(0, 1fr) auto minmax(0, 1.15fr);
+  align-items: center;
+  gap: 0.12rem 0.7rem;
+  padding: 0.32rem 0.45rem;
+  margin: 0 -0.45rem;
+  border-radius: var(--radius-control-sm);
+  transition: background var(--transition-fast);
+}
+
+.ax-mep-row:hover {
+  background: var(--surface-inset);
+}
+
+.ax-mep-row.is-selected {
+  background: var(--accent-blue-soft);
+}
+
+.ax-mep-row .ax-metaeditplus-change-check {
+  align-self: center;
+  padding-top: 0;
+}
+
+.ax-mep-row-field {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ax-mep-row-before {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--warning-amber-solid);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.ax-mep-row-before.is-empty {
+  text-decoration: none;
+  font-style: italic;
+}
+
+.ax-mep-row-arrow {
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  flex-shrink: 0;
+}
+
+.ax-mep-row-after {
+  min-width: 0;
+}
+
+.ax-mep-row .ax-metaeditplus-change-input {
+  flex: none;
+  width: 100%;
+  height: 28px;
+  min-width: 0;
+  padding: 0 0.35rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border-subtle);
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--text-bright);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.ax-mep-row .ax-metaeditplus-change-input:hover {
+  border-color: var(--border-subtle);
+  background: var(--surface-control);
+}
+
+.ax-mep-row .ax-metaeditplus-change-input:focus {
+  outline: none;
+  border-color: var(--border-active);
+  background: var(--surface-control);
+  box-shadow: none;
+}
+
+.ax-mep-row.is-locked .ax-metaeditplus-change-input {
+  color: var(--text-main);
+  font-weight: 400;
+  border-bottom-style: dashed;
+  border-bottom-color: var(--warning-amber-solid);
+}
+
+.ax-mep-row-sub {
+  grid-column: 3 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.ax-mep-risk-note {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ax-mep-risk-note.is-check {
+  color: var(--warning-amber-text);
+}
+
+.ax-mep-risk-note.is-risky {
+  color: var(--accent-red);
+}
+
+.ax-mep-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.25rem;
+}
+
+/* 이력 목록 (문서형) */
+.ax-mep-history-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ax-mep-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-mep-history-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ax-mep-history-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ax-mep-history-fields {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+}
+
+/* 하단 플로팅 적용 바 — 본체 서가 하단 플로팅 바(.floating-action-bar / .fabar-*) 규격 1:1 계승 */
+
+.ax-mep-page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.ax-mep-page-empty-title {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.ax-mep-page-empty-desc {
+  font-size: var(--font-xs);
+  line-height: 1.55;
+  max-width: 340px;
+}
+
+@media (max-width: 720px) {
+  .ax-mep-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 0.55rem;
+  }
+  .ax-mep-row-before,
+  .ax-mep-row-after,
+  .ax-mep-row-sub {
+    grid-column: 2;
+  }
+  .ax-mep-row-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-mep-dock-btn.is-spinning svg {
+    animation: none;
+  }
+}

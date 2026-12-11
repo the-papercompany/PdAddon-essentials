@@ -1,0 +1,380 @@
+/* OCR with Vision AI — 정보 창 OCR 패널 스타일 (규격 v1: static/style.css 를 본체가 붙인다, 이름은 .ax-ocr-).
+   본체 토큰(--text-dim · --accent-color · --radius-* 등)만 쓴다. */
+
+.addon-ocr,
+.ax-ocr-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.ax-ocr-panel .settings-row-control {
+  width: 55%;
+}
+
+.ax-ocr-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  background: var(--surface-control);
+  font-size: var(--font-sm);
+}
+
+.ax-ocr-notice-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  line-height: 1.45;
+  color: var(--warning-amber-text);
+}
+
+.ax-ocr-notice-head svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ax-ocr-notice-text {
+  flex: 1 1 auto;
+  font-size: var(--font-xs);
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.ax-ocr-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ax-ocr-notice-actions .btn {
+  font-size: var(--font-xs);
+  padding: 0.25rem 0.65rem;
+}
+
+.ax-ocr-running-banner {
+  margin: 0.25rem 0 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-paper-md);
+  background: var(--surface-raised);
+}
+
+.ax-ocr-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ax-ocr-running-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-color);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.ax-ocr-running-badge svg {
+  animation: spinAnimation 1.1s linear infinite;
+}
+
+.ax-ocr-running-title {
+  margin-top: 0.35rem;
+  color: var(--text-bright);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ax-ocr-running-banner .ax-ocr-progress {
+  margin: 0.45rem 0 0.1rem;
+}
+
+.ax-ocr-empty {
+  padding: 0.6rem 0;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.ax-ocr-empty-actions {
+  margin-top: 0.65rem;
+}
+
+.ax-ocr-empty-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ax-ocr-paper {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ax-ocr-paper-title {
+  color: var(--text-bright);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ax-ocr-paper-meta {
+  margin-top: 0.2rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+}
+
+.ax-ocr-progress {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.ax-ocr-progress-bar {
+  height: 6px;
+  border-radius: var(--radius-chip);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.ax-ocr-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.ax-ocr-progress-text {
+  margin-top: 0.35rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-ocr-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.25rem;
+  font-size: var(--font-sm);
+  line-height: 1.45;
+}
+
+.ax-ocr-result svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+}
+
+.ax-ocr-result.is-tone-ok {
+  color: var(--accent-color);
+}
+
+.ax-ocr-result.is-tone-caution {
+  color: var(--warning-amber-text);
+}
+
+.ax-ocr-other {
+  margin-top: 0.5rem;
+}
+
+.ax-ocr-other-title {
+  margin-bottom: 0.45rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.ax-ocr-other-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.ax-ocr-other-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ax-ocr-local-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.ax-ocr-local-controls > .btn {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.ax-ocr-settings {
+  gap: 1.1rem;
+}
+
+.ax-ocr-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ax-ocr-settings-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-ocr-settings-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-bright, var(--text-main));
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.ax-ocr-status-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ax-ocr-status-control .addon-check-result {
+  margin-left: 0;
+  text-align: right;
+}
+
+.ax-ocr-originals-head-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.ax-ocr-originals-head-right > .btn {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.ax-ocr-originals-summary {
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.ax-ocr-subhead {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 0.35rem 0.1rem 0.15rem;
+}
+
+.ax-ocr-subhead-toggle {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ax-ocr-subhead-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ax-ocr-subhead-toggle svg {
+  background: transparent;
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+.ax-ocr-subhead-toggle .chev-up {
+  display: none;
+}
+
+.ax-ocr-details[open] .ax-ocr-subhead-toggle .chev-down {
+  display: none;
+}
+
+.ax-ocr-details[open] .ax-ocr-subhead-toggle .chev-up {
+  display: inline-flex;
+}
+
+.ax-ocr-originals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.ax-ocr-originals-empty {
+  padding: 0.65rem 0;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+}
+
+.ax-ocr-orig-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  background: var(--surface-raised);
+}
+
+.ax-ocr-orig-title {
+  color: var(--text-bright);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.ax-ocr-orig-meta {
+  margin-top: 0.15rem;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+}
+
+.ax-ocr-orig-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.ax-ocr-orig-actions > .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ax-ocr-foot {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  text-align: right;
+  padding-top: 0.75rem;
+}
+
+/* 키보드 포커스 링 · 감속 모션 대응 */
+.ax-ocr-subhead-toggle:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+  border-radius: var(--radius-control-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-ocr-running-badge svg {
+    animation: none;
+  }
+}

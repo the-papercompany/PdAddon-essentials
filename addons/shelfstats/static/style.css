@@ -1,0 +1,577 @@
+/**
+ * 서재 통계 (ShelfStats) — 개별 탭 페이지(document) 및 설정 패널 스타일 (추가 기능 규격 v1).
+ * 모든 클래스는 .ax-shelfstats- / .addon-shelfstats 접두어. 본체 토큰과 허용 글꼴 굵기(400/600)만 쓴다.
+ */
+
+/* ── 상단 도킹바 범위 선택 · 내보내기 메뉴 ──────────────────── */
+.addon-shelfstats .ax-shelfstats-scope-select {
+  height: 30px;
+  min-width: 8.5rem;
+  max-width: 15rem;
+  font-size: var(--font-xs);
+  padding: 0 1.75rem 0 0.65rem;
+}
+
+.addon-shelfstats .ax-shelfstats-export-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.addon-shelfstats .ax-shelfstats-export-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-popover);
+  min-width: 11.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  background: var(--capsule-bg);
+  backdrop-filter: blur(var(--blur-surface));
+  -webkit-backdrop-filter: blur(var(--blur-surface));
+  box-shadow: var(--shadow-floating-capsule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.addon-shelfstats .ax-shelfstats-export-menu[hidden] {
+  display: none;
+}
+
+.addon-shelfstats .ax-shelfstats-export-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: none;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--text-main);
+  font-size: var(--font-xs);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.addon-shelfstats .ax-shelfstats-export-item:hover {
+  background: var(--chip-hover-bg);
+  color: var(--text-bright);
+}
+
+/* ── 문서형 탭 본문 ─────────────────────────────────────────── */
+.ax-shelfstats-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+/* 머릿글 */
+.ax-shelfstats-masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.ax-shelfstats-masthead-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ax-shelfstats-title {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.ax-shelfstats-scope-tag {
+  font-size: var(--font-2xs);
+  font-weight: 400;
+  color: var(--text-dim);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-chip);
+  padding: 0.1rem 0.55rem;
+}
+
+.ax-shelfstats-updated {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 요약 띠 (에디토리얼 4열 헤어라인 밴드) */
+.ax-shelfstats-summary-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ax-shelfstats-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-shelfstats-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.05rem 1.15rem;
+  min-width: 0;
+}
+
+.ax-shelfstats-metric:first-child {
+  padding-left: 0;
+}
+
+.ax-shelfstats-metric:last-child {
+  padding-right: 0;
+}
+
+.ax-shelfstats-metric + .ax-shelfstats-metric {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.ax-shelfstats-metric-label {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+}
+
+.ax-shelfstats-metric-value {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ax-shelfstats-metric-unit {
+  margin-left: 0.2rem;
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.ax-shelfstats-metric-sub {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-shelfstats-completeness {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+}
+
+.ax-shelfstats-comp-label {
+  color: var(--text-muted);
+}
+
+.ax-shelfstats-comp-btn {
+  padding: 0.1rem 0.35rem;
+  border: none;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ax-shelfstats-comp-btn b {
+  font-weight: 600;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-shelfstats-comp-btn:hover {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.ax-shelfstats-comp-btn:hover b {
+  color: var(--accent-blue);
+}
+
+.ax-shelfstats-comp-dot {
+  opacity: 0.5;
+}
+
+/* 구역 공통 */
+.ax-shelfstats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ax-shelfstats-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ax-shelfstats-sec-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ax-shelfstats-sec-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ax-shelfstats-sec-title {
+  margin: 0;
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.ax-shelfstats-sec-meta {
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ax-shelfstats-readout {
+  font-size: var(--font-xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-fast);
+}
+
+.ax-shelfstats-readout.is-active {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* 연도별 히스토그램 (시간축 세로 막대) */
+.ax-shelfstats-hist-frame {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: stretch;
+  padding-top: 0.35rem;
+}
+
+.ax-shelfstats-hist-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 0.25rem 1.35rem 0;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-shelfstats-hist {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.ax-shelfstats-hist-col {
+  flex: 1 1 0;
+  min-width: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ax-shelfstats-hist-well {
+  width: 100%;
+  height: 152px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 1px;
+  box-sizing: border-box;
+}
+
+.ax-shelfstats-hist-bar {
+  display: block;
+  width: 100%;
+  max-width: 24px;
+  border-radius: var(--radius-paper-sm) var(--radius-paper-sm) 0 0;
+  background: var(--accent-color);
+  opacity: 0.55;
+  transition: opacity var(--transition-fast);
+}
+
+.ax-shelfstats-hist-col.is-zero {
+  cursor: default;
+}
+
+.ax-shelfstats-hist-col.is-zero .ax-shelfstats-hist-bar {
+  opacity: 0;
+}
+
+.ax-shelfstats-hist-col:not(.is-zero):hover .ax-shelfstats-hist-bar,
+.ax-shelfstats-hist-col:not(.is-zero):focus-visible .ax-shelfstats-hist-bar {
+  opacity: 1;
+}
+
+.ax-shelfstats-hist-tick {
+  height: 1rem;
+  line-height: 1rem;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ax-shelfstats-hist-col.is-pinned .ax-shelfstats-hist-tick {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* 학술지 · 저자 2단 비교 */
+.ax-shelfstats-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.ax-shelfstats-rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ax-shelfstats-rank-item {
+  min-width: 0;
+}
+
+.ax-shelfstats-rank-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  margin: 0 -0.4rem;
+  border: none;
+  border-radius: var(--radius-control-sm);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.ax-shelfstats-rank-btn:hover {
+  background: var(--chip-hover-bg);
+}
+
+.ax-shelfstats-rank-btn:hover .ax-shelfstats-rank-name {
+  color: var(--accent-blue);
+}
+
+.ax-shelfstats-rank-btn:hover .ax-shelfstats-bar-fill {
+  opacity: 1;
+}
+
+.ax-shelfstats-rank-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.ax-shelfstats-rank-num {
+  flex: 0 0 1.4rem;
+  font-size: var(--font-2xs);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-shelfstats-rank-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--font-sm);
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ax-shelfstats-rank-count {
+  flex: 0 0 auto;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-bright);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ax-shelfstats-bar-track {
+  position: relative;
+  height: 4px;
+  border-radius: var(--radius-chip);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.ax-shelfstats-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-chip);
+  background: var(--accent-color);
+  opacity: 0.72;
+}
+
+/* 기타 */
+.ax-shelfstats-more {
+  align-self: flex-start;
+  font-size: var(--font-xs);
+  color: var(--primary-color);
+  background: var(--chip-hover-bg);
+  border: none;
+  border-radius: var(--radius-control-sm);
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.ax-shelfstats-more:hover:not(:disabled) {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+}
+
+.ax-shelfstats-empty {
+  padding: 0.85rem 0;
+  color: var(--text-dim);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+.ax-shelfstats-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-paper-md);
+  color: var(--text-dim);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.ax-shelfstats-notice svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+}
+
+.ax-shelfstats-notice.is-caution {
+  color: var(--warning-amber-text);
+}
+
+/* ── 설정 패널 (우측 인스펙터) ───────────────────────────────── */
+.addon-shelfstats,
+.ax-shelfstats-panel {
+  color: var(--text-main);
+  font-size: var(--font-sm);
+}
+
+.ax-shelfstats-panel .settings-row-title {
+  white-space: nowrap;
+}
+
+.addon-shelfstats .ax-shelfstats-setinput,
+.ax-shelfstats-panel .ax-shelfstats-setinput {
+  width: 4.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.addon-shelfstats .ax-shelfstats-switch-cell,
+.ax-shelfstats-panel .ax-shelfstats-switch-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+}
+
+/* ── 반응형 ─────────────────────────────────────────────────── */
+@media (max-width: 780px) {
+  .ax-shelfstats-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ax-shelfstats-metric:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .ax-shelfstats-metric:nth-child(n + 3) {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .ax-shelfstats-split {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* 키보드 포커스 링 */
+.ax-shelfstats-more:focus-visible,
+.ax-shelfstats-hist-col:focus-visible,
+.ax-shelfstats-rank-btn:focus-visible,
+.ax-shelfstats-comp-btn:focus-visible,
+.ax-shelfstats-export-item:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-shelfstats-hist-bar,
+  .ax-shelfstats-readout,
+  .ax-shelfstats-more,
+  .ax-shelfstats-rank-btn,
+  .ax-shelfstats-comp-btn,
+  .ax-shelfstats-export-item {
+    transition: none;
+  }
+}

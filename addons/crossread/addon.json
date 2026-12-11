@@ -1,0 +1,34 @@
+{
+  "id": "crossread",
+  "name": "겹쳐 읽기",
+  "version": "0.0.6",
+  "description": "서재의 여러 글에서 똑같이 실린 구절을 찾습니다.",
+  "categories": [
+    "analysis",
+    "reading"
+  ],
+  "icon": "icon.svg",
+  "author": "페이퍼컴퍼니",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/the-papercompany/PdAddon-essentials",
+  "api_version": 1,
+  "entries": {
+    "right_rail": {
+      "icon": "icon.svg",
+      "label": "겹쳐 읽기"
+    },
+    "context_menu": {
+      "icon": "icon.svg",
+      "label": "겹친 구절 보기"
+    },
+    "workspace_page": {
+      "layout": "document",
+      "title": "겹쳐 읽기",
+      "icon": "icon.svg",
+      "singleton": true,
+      "launch_mode": "inspector_expand",
+      "toolbar": true
+    }
+  },
+  "has_settings": true
+}

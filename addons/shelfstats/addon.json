@@ -1,0 +1,29 @@
+{
+  "id": "shelfstats",
+  "name": "서재 통계",
+  "version": "0.0.10",
+  "description": "서재 혹은 개별 컬렉션의 서지사항 분포를 모아 봅니다.",
+  "categories": [
+    "analysis"
+  ],
+  "icon": "icon.svg",
+  "author": "페이퍼컴퍼니",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/the-papercompany/PdAddon-essentials",
+  "api_version": 1,
+  "entries": {
+    "right_rail": {
+      "icon": "icon.svg",
+      "label": "서재 통계"
+    },
+    "workspace_page": {
+      "icon": "icon.svg",
+      "label": "서재 통계",
+      "layout": "document",
+      "singleton": true,
+      "launch_mode": "tab",
+      "toolbar": true
+    }
+  },
+  "has_settings": true
+}

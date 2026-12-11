@@ -1,0 +1,30 @@
+{
+  "id": "metaeditplus",
+  "name": "서지정보 수정 플러스",
+  "version": "0.1.6",
+  "description": "흐트러진 서지정보를 규칙으로 진단하고 정돈합니다.",
+  "categories": [
+    "editing",
+    "organize"
+  ],
+  "icon": "icon.svg",
+  "author": "페이퍼컴퍼니",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/the-papercompany/PdAddon-essentials",
+  "api_version": 1,
+  "entries": {
+    "right_rail": {
+      "icon": "icon.svg",
+      "label": "서지정보 수정 플러스"
+    },
+    "workspace_page": {
+      "icon": "icon.svg",
+      "label": "서지정보 수정 플러스",
+      "layout": "document",
+      "launch_mode": "tab",
+      "toolbar": true,
+      "singleton": true
+    }
+  },
+  "has_settings": true
+}

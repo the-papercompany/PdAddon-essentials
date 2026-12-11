@@ -29,9 +29,10 @@ def extract_changelog_section(changelog_path: Path, version: str) -> str:
     m = pattern.search(text)
     if not m:
         return ""
-    start = m.end()
-    next_h = re.search(r"^##\s+", text[start:], re.M)
-    body = text[start : start + next_h.start()] if next_h else text[start:]
+    start = m.start()
+    after_head = m.end()
+    next_h = re.search(r"^##\s+", text[after_head:], re.M)
+    body = text[start : after_head + next_h.start()] if next_h else text[start:]
     return body.strip()
 
 
